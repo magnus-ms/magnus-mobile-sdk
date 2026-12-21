@@ -13,12 +13,12 @@ Android apps. The behaviour matches the Magnus React Native SDK, and both platfo
 
 ### Installation
 
-Swift Package Manager. In Xcode: File > Add Package Dependencies, then enter the repository URL. Or in `Package.swift`:
+Swift Package Manager. In Xcode: File > Add Package Dependencies, then enter
+`https://github.com/magnus-ms/magnus-mobile-sdk`. Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    // The URL is a placeholder until the repository is published.
-    .package(url: "https://example.com/magnus-mobile-sdk.git", from: "0.1.0")
+    .package(url: "https://github.com/magnus-ms/magnus-mobile-sdk.git", from: "0.1.0")
 ],
 targets: [
     .target(name: "App", dependencies: [.product(name: "MagnusSDK", package: "magnus-mobile-sdk")])
@@ -266,7 +266,7 @@ import ms.magnus.sdk.RemoteConfigOptions
 
 ### Installation
 
-The library is not published yet. Maven Central coordinates: TBD. Until then, use a local AAR.
+The library is not on Maven Central yet: build the AAR from this repository.
 
 **A local AAR.** Build it (JDK 17, Android SDK) and copy it into your app:
 
