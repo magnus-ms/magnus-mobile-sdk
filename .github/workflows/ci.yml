@@ -1,0 +1,67 @@
+# The checks a maintainer runs before a tag, on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  swift-macos:
+    name: Swift (macOS, iOS simulator build)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+      - name: Tests
+        run: swift test
+      - name: Strict concurrency (macOS and iOS simulator)
+        run: scripts/check-strict-concurrency.sh
+      - name: Swift 6 client patterns
+        run: scripts/check-swift6-client.sh
+
+  swift-linux:
+    name: Swift (Linux, Swift 5.10)
+    runs-on: ubuntu-latest
+    container: swift:5.10-jammy
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tests
+        run: swift test
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Tests, release build and lint
+        run: ./gradlew --no-daemon :magnus:testDebugUnitTest :magnus:assembleRelease :magnus:lintRelease
+      - name: Test and lint reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-reports
+          path: |
+            android/magnus/build/reports/
+            android/magnus/build/test-results/

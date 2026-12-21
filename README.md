@@ -236,6 +236,9 @@ if let token = Magnus.appAccountToken {
 
 ### Development
 
+CI (`.github/workflows/ci.yml`) runs every check below on each push and pull request: `swift test` on macOS and on
+Linux (Swift 5.10), the two scripts, and the Android unit tests, release build and lint.
+
 Two checks for SDK maintainers (macOS with Xcode), besides `swift test`:
 
 - `scripts/check-strict-concurrency.sh` builds the SDK for macOS and for the iOS simulator with the current Xcode,
