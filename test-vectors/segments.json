@@ -1,0 +1,4901 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "numeric < fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric < unfit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "set with null prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": null
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "not_set with null prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": null
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "set with missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "not_set with missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": true
+    },
+    {
+      "name": "set with 0 prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 0
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "set with empty string prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": ""
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string < [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string < [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string < [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string < [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string < [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string <= [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string <= [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string <= [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string <= [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string <= [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string > [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string > [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string > [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string > [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string > [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string >= [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string >= [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string >= [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string >= [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string >= [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string = [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string = [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string = [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string = [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string = [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string != [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "!=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string != [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "!=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string != [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "!=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string != [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "!=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string != [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "!=",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string contains [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string contains [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string contains [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string not_contains [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string not_contains [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_contains [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string not_contains [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_contains [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string set [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string set [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string set [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string set [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string set [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "string not_set [\"bc\"] prop \"a\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_set [\"bc\"] prop \"bc\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "bc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_set [\"bc\"] prop \"c\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_set [\"bc\"] prop \"abcd\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string not_set [\"bc\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_set",
+            "value": [
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": true
+    },
+    {
+      "name": "numeric < [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric < [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric < [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric < [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric <= [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric <= [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric <= [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric <= [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric > [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric > [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric > [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric > [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric >= [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric >= [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric >= [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric >= [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric = [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric = [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric = [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric = [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric != [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric != [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric != [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric != [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric contains [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric contains [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric contains [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric contains [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_contains [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_contains [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_contains [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_contains [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_contains",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric set [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric set [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric set [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric set [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_set [5] prop 4",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_set [5] prop 5",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_set [5] prop 6",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 6
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric not_set [5] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "not_set",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": true
+    },
+    {
+      "name": "version < [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version < [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version < [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version < [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version <= [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version <= [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version <= [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version <= [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version > [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version > [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version > [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version > [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version >= [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version >= [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version >= [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version >= [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version = [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version = [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version = [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version = [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version != [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version != [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version != [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version != [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version contains [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version contains [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version contains [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version contains [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version not_contains [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version not_contains [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version not_contains [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version not_contains [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_contains",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version set [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version set [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version set [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version set [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": false
+    },
+    {
+      "name": "version not_set [\"1.2.3\"] prop \"1.2.2\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.2"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version not_set [\"1.2.3\"] prop \"1.2.3\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version not_set [\"1.2.3\"] prop \"1.10.0\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.10.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version not_set [\"1.2.3\"] missing prop",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "not_set",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": true
+    },
+    {
+      "name": "numeric value as string: < compares as numbers",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              "5"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric value as string: = never matches (includes is strict)",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              "5"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric value as string: != always matches",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              "5"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop as string",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              9
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": "10"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop and value as strings",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              "9"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": "10"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop with spaces",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": " 5 "
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop empty string is 0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              0
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": ""
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop not a number: <",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric prop not a number: !=",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": "abc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop true is 1",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              1
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": true
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop null is 0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": null
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric prop null = 0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              0
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": null
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric < uses the first value only",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              10,
+              1
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric = any of the values",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "=",
+            "value": [
+              5,
+              7
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 7
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric != none of the values",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "!=",
+            "value": [
+              5,
+              7
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 7
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "numeric value null compares as 0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "<",
+            "value": [
+              null
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": -1
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric float value",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">=",
+            "value": [
+              1.5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": "1.50"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "numeric unknown operator",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": "==",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "sessions": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string with number in value (TS throws inside and counts it as fit)",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "x"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string with null in value (TS throws inside and counts it as fit)",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              null
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "x"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string prop null is \"null\"",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "null"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": null
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string prop number",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "5"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string prop true",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "true"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": true
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string = is case-insensitive",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "US"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "us"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "geo_country list fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "US",
+              "CA",
+              "GB"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "CA"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "geo_country list unfit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "US",
+              "CA",
+              "GB"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "DE"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "geo_country != list fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "!=",
+            "value": [
+              "US",
+              "CA"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "DE"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "geo_country != list unfit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "!=",
+            "value": [
+              "US",
+              "CA"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "us"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains any of the values",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "x",
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string not_contains any of the values",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              "x",
+              "bc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abcd"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains \"\" is unfit (find returns \"\")",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              ""
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains \"\" first is unfit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "",
+              "b"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string contains \"\" last fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "b",
+              ""
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string not_contains \"\" fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "not_contains",
+            "value": [
+              ""
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abc"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string < uses the first value only",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "b",
+              "z"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "c"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string < is lexicographic, not numeric",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "9"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "10"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string unicode lowercasing",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "école"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "ÉCOLE"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string dotted capital I lowercases to two code units",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "i̇"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "İ"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string é > z",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": ">",
+            "value": [
+              "z"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "é"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string compares UTF-16 code units",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "<",
+            "value": [
+              "\uffff"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "😀"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string unknown operator",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "starts_with",
+            "value": [
+              "a"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version 1.2 coerces to 1.2.0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "1.2"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version value 1.2 coerces to 1.2.0",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version prerelease is below release: =",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "v1.2.3-beta"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version prerelease is below release: <",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "v1.2.3-beta"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version 1.2.3.4 coerces to 1.2.3",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3.4"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version 1.2.3.4 > 1.2",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "1.2"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3.4"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version prop garbage",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version prop garbage with !=",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "abc"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version prop number",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "4.9"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version prop float",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.5.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": 1.5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version prop null",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": null
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version prop empty string",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": ""
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version prop with spaces",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "2.0.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": " 2.0.0 "
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version value garbage",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "abc"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.0.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version value v2",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">",
+            "value": [
+              "v2"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "10.0.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version != is true when any value differs",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!=",
+            "value": [
+              "1.0.0",
+              "2.0.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.0.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version = any of the values",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              "1.0.0",
+              "2.0.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "2.0.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version < uses the first value only",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "<",
+            "value": [
+              "2.0.0",
+              "0.1.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.0.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version == operator",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "==",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "v1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version === operator compares cleaned strings",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "===",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "=1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version unknown operator fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "~",
+            "value": [
+              "9.9.9"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.0.0"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "unknown segment type fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "bool",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "x"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "missing segment type fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "x"
+            ]
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "empty value fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "null value fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "missing value fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "empty value with missing prop fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {}
+      },
+      "output": true
+    },
+    {
+      "name": "empty condition fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "",
+            "value": [
+              "x"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "null condition fits",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": null,
+            "value": [
+              "x"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "no segments",
+      "input": {
+        "segments": [],
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "null segments",
+      "input": {
+        "segments": null,
+        "props": {
+          "utm_source": "y"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "several segments, all fit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "US"
+            ],
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "2.0.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              1
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "sessions": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "several segments, the last does not fit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "US"
+            ],
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": ">=",
+            "value": [
+              "2.0.0"
+            ],
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "sessions": 3
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "several segments, the first does not fit",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "geo_country",
+            "condition": "=",
+            "value": [
+              "GB"
+            ],
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 1,
+            "type": "numeric",
+            "option": "sessions",
+            "condition": ">",
+            "value": [
+              1
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "sessions": 3
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "string = lowercases a final sigma like JS",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "ας"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "ΑΣ"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string = lone capital sigma is not final",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "σ"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "Σ"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string = sigma before a letter is not final",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "σα"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "ΣΑ"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string = sigma after a letter and a dot is final",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "=",
+            "value": [
+              "α.ς"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "Α.Σ"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string contains a final sigma from the value",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "contains",
+            "value": [
+              "ΟΣ"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "λογος"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version with !== condition, same version",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!==",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version with !== condition, other version",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "!==",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.4"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "string with empty condition",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "string",
+            "option": "utm_source",
+            "condition": "",
+            "value": [
+              "a"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "utm_source": "a"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version with empty condition",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "",
+            "value": [
+              "1.2.3"
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.2.3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "version with number in value",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              5
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "5.0.0"
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "version with null in value",
+      "input": {
+        "segments": [
+          {
+            "id": 1,
+            "type": "version",
+            "option": "app_version",
+            "condition": "=",
+            "value": [
+              null
+            ],
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "app_version": "1.0.0"
+        }
+      },
+      "output": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.build/
+.build-*/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+.DS_Store
+android/.gradle/
+android/**/build/
+examples/android/build/
+local.properties

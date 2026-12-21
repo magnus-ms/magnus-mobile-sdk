@@ -1,0 +1,678 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "nested objects",
+      "input": {
+        "target": {
+          "a": 1,
+          "b": {
+            "c": 1,
+            "d": 2
+          }
+        },
+        "source": {
+          "b": {
+            "c": 3,
+            "e": 4
+          },
+          "f": 5
+        }
+      },
+      "output": {
+        "a": 1,
+        "b": {
+          "c": 3,
+          "d": 2,
+          "e": 4
+        },
+        "f": 5
+      }
+    },
+    {
+      "name": "three levels deep",
+      "input": {
+        "target": {
+          "a": {
+            "b": {
+              "c": 1,
+              "d": 1
+            }
+          }
+        },
+        "source": {
+          "a": {
+            "b": {
+              "c": 2
+            },
+            "e": 3
+          }
+        }
+      },
+      "output": {
+        "a": {
+          "b": {
+            "c": 2,
+            "d": 1
+          },
+          "e": 3
+        }
+      }
+    },
+    {
+      "name": "array into array by index",
+      "input": {
+        "target": [
+          1,
+          2,
+          3
+        ],
+        "source": [
+          9
+        ]
+      },
+      "output": [
+        9,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "longer array into array",
+      "input": {
+        "target": [
+          1
+        ],
+        "source": [
+          2,
+          3
+        ]
+      },
+      "output": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "nested array into array by index",
+      "input": {
+        "target": {
+          "a": [
+            1,
+            2,
+            3
+          ]
+        },
+        "source": {
+          "a": [
+            9
+          ]
+        }
+      },
+      "output": {
+        "a": [
+          9,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "array of objects merged by index",
+      "input": {
+        "target": [
+          {
+            "a": 1
+          },
+          {
+            "b": 2
+          }
+        ],
+        "source": [
+          {
+            "c": 3
+          }
+        ]
+      },
+      "output": [
+        {
+          "a": 1,
+          "c": 3
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    {
+      "name": "empty array leaves the array",
+      "input": {
+        "target": {
+          "a": [
+            1,
+            2
+          ]
+        },
+        "source": {
+          "a": []
+        }
+      },
+      "output": {
+        "a": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "array into missing target",
+      "input": {
+        "source": [
+          1,
+          2
+        ]
+      },
+      "output": {
+        "0": 1,
+        "1": 2
+      }
+    },
+    {
+      "name": "object into missing target",
+      "input": {
+        "source": {
+          "a": 1
+        }
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "empty object into missing target",
+      "input": {
+        "source": {}
+      },
+      "output": {}
+    },
+    {
+      "name": "string into missing target",
+      "input": {
+        "source": "ab"
+      },
+      "output": {
+        "0": "a",
+        "1": "b"
+      }
+    },
+    {
+      "name": "array into null target",
+      "input": {
+        "target": null,
+        "source": [
+          1,
+          2
+        ]
+      },
+      "output": {
+        "0": 1,
+        "1": 2
+      }
+    },
+    {
+      "name": "object into null target",
+      "input": {
+        "target": null,
+        "source": {
+          "a": 1
+        }
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "null in source is assigned",
+      "input": {
+        "target": {
+          "a": 1,
+          "b": 2
+        },
+        "source": {
+          "a": null
+        }
+      },
+      "output": {
+        "a": null,
+        "b": 2
+      }
+    },
+    {
+      "name": "null in source replaces an object",
+      "input": {
+        "target": {
+          "a": {
+            "b": 1
+          }
+        },
+        "source": {
+          "a": null
+        }
+      },
+      "output": {
+        "a": null
+      }
+    },
+    {
+      "name": "object over null",
+      "input": {
+        "target": {
+          "a": null
+        },
+        "source": {
+          "a": {
+            "b": 1
+          }
+        }
+      },
+      "output": {
+        "a": {
+          "b": 1
+        }
+      }
+    },
+    {
+      "name": "object over a primitive",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": {
+          "a": {
+            "b": 2
+          }
+        }
+      },
+      "output": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    {
+      "name": "primitive over an object",
+      "input": {
+        "target": {
+          "a": {
+            "b": 1
+          }
+        },
+        "source": {
+          "a": 5
+        }
+      },
+      "output": {
+        "a": 5
+      }
+    },
+    {
+      "name": "object over a string",
+      "input": {
+        "target": {
+          "a": "str"
+        },
+        "source": {
+          "a": {
+            "b": 1
+          }
+        }
+      },
+      "output": {
+        "a": {
+          "b": 1
+        }
+      }
+    },
+    {
+      "name": "array over an object",
+      "input": {
+        "target": {
+          "a": {
+            "x": 1
+          }
+        },
+        "source": {
+          "a": [
+            1
+          ]
+        }
+      },
+      "output": {
+        "a": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "empty array over an object",
+      "input": {
+        "target": {
+          "a": {
+            "b": 1
+          }
+        },
+        "source": {
+          "a": []
+        }
+      },
+      "output": {
+        "a": []
+      }
+    },
+    {
+      "name": "array over a string",
+      "input": {
+        "target": {
+          "a": "abc"
+        },
+        "source": {
+          "a": [
+            1
+          ]
+        }
+      },
+      "output": {
+        "a": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "object into an array keeps the array",
+      "input": {
+        "target": {
+          "a": [
+            1,
+            2
+          ]
+        },
+        "source": {
+          "a": {
+            "0": 9,
+            "x": 1
+          }
+        }
+      },
+      "output": {
+        "a": [
+          9,
+          2
+        ]
+      }
+    },
+    {
+      "name": "object into a top-level array",
+      "input": {
+        "target": [
+          1,
+          2
+        ],
+        "source": {
+          "1": 5,
+          "x": 3
+        }
+      },
+      "output": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "array into a top-level object",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": [
+          7
+        ]
+      },
+      "output": {
+        "0": 7,
+        "a": 1
+      }
+    },
+    {
+      "name": "empty object source",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": {}
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "equal values",
+      "input": {
+        "target": {
+          "a": {
+            "b": 1
+          }
+        },
+        "source": {
+          "a": {
+            "b": 1
+          }
+        }
+      },
+      "output": {
+        "a": {
+          "b": 1
+        }
+      }
+    },
+    {
+      "name": "empty object into an object",
+      "input": {
+        "target": {
+          "a": {
+            "b": 1
+          }
+        },
+        "source": {
+          "a": {}
+        }
+      },
+      "output": {
+        "a": {
+          "b": 1
+        }
+      }
+    },
+    {
+      "name": "key order",
+      "input": {
+        "target": {
+          "b": 1,
+          "a": 2
+        },
+        "source": {
+          "c": 3,
+          "a": 4
+        }
+      },
+      "output": {
+        "b": 1,
+        "a": 4,
+        "c": 3
+      }
+    },
+    {
+      "name": "integer-like keys",
+      "input": {
+        "target": {
+          "2": 2,
+          "10": 1
+        },
+        "source": {
+          "1": 3
+        }
+      },
+      "output": {
+        "1": 3,
+        "2": 2,
+        "10": 1
+      }
+    },
+    {
+      "name": "string source spreads its characters",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": "xy"
+      },
+      "output": {
+        "0": "x",
+        "1": "y",
+        "a": 1
+      }
+    },
+    {
+      "name": "number source is ignored",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": 5
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "boolean source is ignored",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": true
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "null source is ignored",
+      "input": {
+        "target": {
+          "a": 1
+        },
+        "source": null
+      },
+      "output": {
+        "a": 1
+      }
+    },
+    {
+      "name": "number target",
+      "input": {
+        "target": 5,
+        "source": {
+          "a": 1
+        }
+      },
+      "output": 5
+    },
+    {
+      "name": "zero target",
+      "input": {
+        "target": 0,
+        "source": {
+          "a": 1
+        }
+      },
+      "output": 0
+    },
+    {
+      "name": "string target",
+      "input": {
+        "target": "ab",
+        "source": {
+          "a": 1
+        }
+      },
+      "output": "ab"
+    },
+    {
+      "name": "empty string target",
+      "input": {
+        "target": "",
+        "source": {
+          "a": 1
+        }
+      },
+      "output": ""
+    },
+    {
+      "name": "true target",
+      "input": {
+        "target": true,
+        "source": {
+          "a": 1
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "false target",
+      "input": {
+        "target": false,
+        "source": {
+          "a": 1
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "deep clone of nested source",
+      "input": {
+        "target": {},
+        "source": {
+          "a": [
+            1,
+            {
+              "b": 2
+            }
+          ],
+          "c": {
+            "d": [
+              3
+            ]
+          }
+        }
+      },
+      "output": {
+        "a": [
+          1,
+          {
+            "b": 2
+          }
+        ],
+        "c": {
+          "d": [
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "null condition",
+      "input": {
+        "condition": null,
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "missing condition",
+      "input": {
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "empty condition and value",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "",
+          "value": "",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "not_set with empty value (server default)",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "not_set",
+          "value": "",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "= with empty value",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "=",
+          "value": "",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "empty condition with a value",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "null condition with a value",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": null,
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "null value",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "contains",
+          "value": null,
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "contains prefix fits",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "contains",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "contains is case-insensitive",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "contains",
+          "value": "C3A1F6",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "contains on uppercase idfm",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "contains",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "C3A1F6E2-7D4B-4E8A-9B1C-2F5E8D7A6B40"
+      },
+      "output": true
+    },
+    {
+      "name": "contains unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "contains",
+          "value": "ffff",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "not_contains fits",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "not_contains",
+          "value": "ffff",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "not_contains unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "not_contains",
+          "value": "7d4b",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "= exact",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "=",
+          "value": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "= case-insensitive",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "=",
+          "value": "C3A1F6E2-7D4B-4E8A-9B1C-2F5E8D7A6B40",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "= unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "=",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "!= fits",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "!=",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "< bucket fits",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "<",
+          "value": "d",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "< bucket unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "<",
+          "value": "c3",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "< with the idfm as prefix value is unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "<",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "<= bucket",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "<=",
+          "value": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": "> bucket fits",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": ">",
+          "value": "c3",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": true
+    },
+    {
+      "name": ">= bucket unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": ">=",
+          "value": "d",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "not_set with a value is unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "not_set",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "set with a value is unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "set",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    },
+    {
+      "name": "unknown condition is unfit",
+      "input": {
+        "condition": {
+          "id": 1,
+          "condition": "~",
+          "value": "c3a1",
+          "created_at": null,
+          "updated_at": null
+        },
+        "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+      },
+      "output": false
+    }
+  ]
+}

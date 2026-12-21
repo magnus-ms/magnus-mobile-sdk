@@ -1,0 +1,6218 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "fixture: first launch, the experiment overrides the condition value",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {
+          "utm_source": "fb"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.4,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "Exp",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "fixture without experiments: a condition matches a user prop",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {
+          "utm_source": "fb"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "FB",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "fixture without experiments: no matching condition keeps the default",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {
+          "utm_source": "google"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "fixture: a saved variant is applied and not sent again",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": {
+          "10": 101
+        },
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Exp",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "fixture: a returning user (saved {}) is not enrolled into a new_users_only experiment",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": {},
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "fixture: percentage 0 is saved as skipped and not sent",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 0,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.4,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {
+          "10": "skipped"
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "savedVariants left out behaves like null (first launch)",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "random": [
+          0.4,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "Exp",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "cache without experiments applies conditions only",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {
+          "utm_source": "fb"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "FB",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "geo_country comes from cache.country",
+      "input": {
+        "cache": {
+          "country": "BR",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "BR"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "Brazil"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Brazil"
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "props precedence: deviceProps over geo_country, userProps over deviceProps, ids over userProps",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 3,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "DE"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "name": "c2",
+                "color": null,
+                "priority": 2,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "version",
+                    "option": "app_version",
+                    "condition": ">=",
+                    "value": [
+                      "3.0.0"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "c3",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "idfm",
+                    "condition": "=",
+                    "value": [
+                      "fake"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "from_device",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "from_user",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 2,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "from_ids",
+                "value": "yes",
+                "conditions": [
+                  {
+                    "condition_id": 3,
+                    "value": "no"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.0.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4",
+          "geo_country": "DE"
+        },
+        "userProps": {
+          "app_version": "3.0.0",
+          "idfm": "fake"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "from_device": "yes",
+          "from_user": "yes",
+          "from_ids": "yes"
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "event counters drive a condition",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [
+                  {
+                    "id": 1,
+                    "name": "onboarding_finished",
+                    "condition": ">=",
+                    "count": 1,
+                    "when": null,
+                    "where": null
+                  }
+                ],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": []
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "onboarded"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {
+          "onboarding_finished": 1
+        },
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "onboarded"
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "an idfm filter on a condition reads ids.idfm",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 1,
+                  "condition": "contains",
+                  "value": "c3a1",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": []
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "bucket"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": []
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "bucket"
+        },
+        "newVariants": [],
+        "allVariants": {},
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "newVariants are ordered by experiment id, not by config order",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 30,
+              "name": "exp30",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 301,
+                  "name": "v301",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "a",
+                      "value": "x",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 301
+                    }
+                  ],
+                  "experiment_id": 30
+                },
+                {
+                  "id": 302,
+                  "name": "v302",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "a",
+                      "value": "y",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 302
+                    }
+                  ],
+                  "experiment_id": 30
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "name": "exp20",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 201,
+                  "name": "v201",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "b",
+                      "value": "x",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 201
+                    }
+                  ],
+                  "experiment_id": 20
+                },
+                {
+                  "id": 202,
+                  "name": "v202",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "b",
+                      "value": "y",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 202
+                    }
+                  ],
+                  "experiment_id": 20
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.7,
+          0.5,
+          0.2,
+          0.5
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true,
+          "a": "y",
+          "b": "x"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 20,
+            "variant_id": 201
+          },
+          {
+            "experiment_id": 30,
+            "variant_id": 302
+          }
+        ],
+        "allVariants": {
+          "20": 201,
+          "30": 302
+        },
+        "randomConsumed": 4
+      }
+    },
+    {
+      "name": "skipped variants are saved but not sent",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 30,
+              "name": "exp30",
+              "description": null,
+              "status": "running",
+              "percentage": 0,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 301,
+                  "name": "v301",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "a",
+                      "value": "x",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 301
+                    }
+                  ],
+                  "experiment_id": 30
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "name": "exp20",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 201,
+                  "name": "v201",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "b",
+                      "value": "x",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 201
+                    }
+                  ],
+                  "experiment_id": 20
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true,
+          "b": "x"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 20,
+            "variant_id": 201
+          }
+        ],
+        "allVariants": {
+          "20": 201,
+          "30": "skipped"
+        },
+        "randomConsumed": 4
+      }
+    },
+    {
+      "name": "saved variants of experiments gone from the config are kept",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": {
+          "10": 101,
+          "998": "skipped",
+          "999": 5
+        },
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Exp",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {
+          "10": 101,
+          "998": "skipped",
+          "999": 5
+        },
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "a saved skipped stays skipped",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": true,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "experiment_id": 10,
+                  "name": "v1",
+                  "is_control_group": 0,
+                  "percentage": 100,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "Exp",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "variant_id": 101,
+                      "created_at": null,
+                      "updated_at": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": {
+          "10": "skipped"
+        },
+        "random": []
+      },
+      "output": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [],
+        "allVariants": {
+          "10": "skipped"
+        },
+        "randomConsumed": 0
+      }
+    },
+    {
+      "name": "attribution selects stratification rows by source and campaign_id",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": "fb",
+          "campaign_id": "c1"
+        },
+        "random": [
+          0.3,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "B",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 102
+          }
+        ],
+        "allVariants": {
+          "10": 102
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "no attribution: source and campaign_id stay null and match rows with nulls",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.9,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "A",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "attribution with explicit nulls behaves like no attribution",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": null,
+          "campaign_id": null
+        },
+        "random": [
+          0.9,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "A",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "attribution with a source and a null campaign_id",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": "fb",
+          "campaign_id": null
+        },
+        "random": [
+          0.9,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "A",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "attribution with a null source and a campaign_id",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": null,
+          "campaign_id": "c1"
+        },
+        "random": [
+          0.3,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "B",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 102
+          }
+        ],
+        "allVariants": {
+          "10": 102
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "cache without country: geo_country and the stratification country are undefined",
+      "input": {
+        "cache": {
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "name": "c2",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "not_set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "c3",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "null"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "name": "c4",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "!=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "name": "c5",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "geo_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "geo_not_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 2,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 4,
+                "key": "geo_eq_null",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 3,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 5,
+                "key": "geo_ne_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 4,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 6,
+                "key": "geo_eq_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 5,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 7,
+                "key": "geo_exp",
+                "value": "no",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 103,
+                  "name": "v103",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "C",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 103
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "name": "exp20",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [
+                {
+                  "id": 1,
+                  "type": "string",
+                  "option": "geo_country",
+                  "condition": "set",
+                  "value": [],
+                  "created_at": null,
+                  "updated_at": null
+                }
+              ],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 201,
+                  "name": "v201",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "geo_exp",
+                      "value": "yes",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 201
+                    }
+                  ],
+                  "experiment_id": 20
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 0,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.9,
+          0.5
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "C",
+          "geo_set": "no",
+          "geo_not_set": "yes",
+          "geo_eq_null": "no",
+          "geo_ne_us": "no",
+          "geo_eq_us": "no",
+          "geo_exp": "no"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 103
+          }
+        ],
+        "allVariants": {
+          "10": 103
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "cache with country null: geo_country and the stratification country are null",
+      "input": {
+        "cache": {
+          "country": null,
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "name": "c2",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "not_set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "c3",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "null"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "name": "c4",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "!=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "name": "c5",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "geo_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "geo_not_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 2,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 4,
+                "key": "geo_eq_null",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 3,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 5,
+                "key": "geo_ne_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 4,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 6,
+                "key": "geo_eq_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 5,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 7,
+                "key": "geo_exp",
+                "value": "no",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 103,
+                  "name": "v103",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "C",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 103
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "name": "exp20",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [
+                {
+                  "id": 1,
+                  "type": "string",
+                  "option": "geo_country",
+                  "condition": "set",
+                  "value": [],
+                  "created_at": null,
+                  "updated_at": null
+                }
+              ],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 201,
+                  "name": "v201",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "geo_exp",
+                      "value": "yes",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 201
+                    }
+                  ],
+                  "experiment_id": 20
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 0,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "A",
+          "geo_set": "yes",
+          "geo_not_set": "no",
+          "geo_eq_null": "yes",
+          "geo_ne_us": "yes",
+          "geo_eq_us": "no",
+          "geo_exp": "yes"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          },
+          {
+            "experiment_id": 20,
+            "variant_id": 201
+          }
+        ],
+        "allVariants": {
+          "10": 101,
+          "20": 201
+        },
+        "randomConsumed": 4
+      }
+    },
+    {
+      "name": "cache with a country string: geo_country and the stratification country are that string",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "name": "c2",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "not_set",
+                    "value": [],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "c3",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "null"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "name": "c4",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "!=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "name": "c5",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "geo_country",
+                    "condition": "=",
+                    "value": [
+                      "US"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "default",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "geo_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "geo_not_set",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 2,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 4,
+                "key": "geo_eq_null",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 3,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 5,
+                "key": "geo_ne_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 4,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 6,
+                "key": "geo_eq_us",
+                "value": "no",
+                "conditions": [
+                  {
+                    "condition_id": 5,
+                    "value": "yes"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 7,
+                "key": "geo_exp",
+                "value": "no",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 103,
+                  "name": "v103",
+                  "percentage": null,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "C",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 103
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "name": "exp20",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [
+                {
+                  "id": 1,
+                  "type": "string",
+                  "option": "geo_country",
+                  "condition": "set",
+                  "value": [],
+                  "created_at": null,
+                  "updated_at": null
+                }
+              ],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 201,
+                  "name": "v201",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "geo_exp",
+                      "value": "yes",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 201
+                    }
+                  ],
+                  "experiment_id": 20
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 5,
+                  "country": null,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 0,
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 103,
+                  "count": 30,
+                  "source": null,
+                  "campaign_id": null
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.2,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "C",
+          "geo_set": "yes",
+          "geo_not_set": "no",
+          "geo_eq_null": "no",
+          "geo_ne_us": "no",
+          "geo_eq_us": "yes",
+          "geo_exp": "yes"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 103
+          },
+          {
+            "experiment_id": 20,
+            "variant_id": 201
+          }
+        ],
+        "allVariants": {
+          "10": 103,
+          "20": 201
+        },
+        "randomConsumed": 4
+      }
+    },
+    {
+      "name": "attribution of a source without rows falls back to the random choice",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": "tiktok",
+          "campaign_id": "t1"
+        },
+        "random": [
+          0.7,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "B",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 102
+          }
+        ],
+        "allVariants": {
+          "10": 102
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "stratification country comes from cache.country",
+      "input": {
+        "cache": {
+          "country": "DE",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification": [
+            {
+              "experiment_id": 10,
+              "stratification": [
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 1,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 9,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 0,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "g1"
+                },
+                {
+                  "variant_id": 101,
+                  "count": 2,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 102,
+                  "count": 8,
+                  "country": "US",
+                  "source": "fb",
+                  "campaign_id": null
+                },
+                {
+                  "variant_id": 101,
+                  "count": 8,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 2,
+                  "country": "US",
+                  "source": null,
+                  "campaign_id": "c1"
+                },
+                {
+                  "variant_id": 102,
+                  "count": 50,
+                  "country": "US",
+                  "source": "google",
+                  "campaign_id": "c1"
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "attribution": {
+          "source": "fb",
+          "campaign_id": "c1"
+        },
+        "random": [
+          0.3,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "A",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "a suggestion in the cache picks the variant",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "fb",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "id": 1,
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "title",
+                "value": "Remote",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "FB"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 2,
+                "key": "price_list",
+                "value": "[1,2]",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              },
+              {
+                "id": 3,
+                "key": "flag",
+                "value": true,
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "A",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                },
+                {
+                  "id": 102,
+                  "name": "v102",
+                  "percentage": 50,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "title",
+                      "value": "B",
+                      "merge_value": false,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 102
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ],
+          "experiments_stratification_suggestion": [
+            {
+              "experiment_id": 10,
+              "variant_id": 102
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "title": "B",
+          "price_list": "[1,2]",
+          "flag": true
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 102
+          }
+        ],
+        "allVariants": {
+          "10": 102
+        },
+        "randomConsumed": 1
+      }
+    },
+    {
+      "name": "a merge_value experiment merges into the value set by a condition",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [
+              {
+                "id": 1,
+                "name": "c1",
+                "color": null,
+                "priority": 1,
+                "performed_events": [],
+                "idfm": {
+                  "id": 0,
+                  "condition": "not_set",
+                  "value": "",
+                  "created_at": null,
+                  "updated_at": null
+                },
+                "segments": [
+                  {
+                    "id": 1,
+                    "type": "string",
+                    "option": "utm_source",
+                    "condition": "=",
+                    "value": [
+                      "fb"
+                    ],
+                    "created_at": null,
+                    "updated_at": null
+                  }
+                ]
+              }
+            ],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "cfg",
+                "value": "{\"a\":1}",
+                "conditions": [
+                  {
+                    "condition_id": 1,
+                    "value": "{\"a\":2}"
+                  }
+                ],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "cfg",
+                      "value": "{\"b\":1}",
+                      "merge_value": true,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {
+          "utm_source": "fb"
+        },
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": null,
+        "random": [
+          0.4,
+          0.2
+        ]
+      },
+      "output": {
+        "values": {
+          "cfg": "{\"a\":2,\"b\":1}"
+        },
+        "newVariants": [
+          {
+            "experiment_id": 10,
+            "variant_id": 101
+          }
+        ],
+        "allVariants": {
+          "10": 101
+        },
+        "randomConsumed": 2
+      }
+    },
+    {
+      "name": "invalid merge JSON in a saved variant throws",
+      "input": {
+        "cache": {
+          "country": "US",
+          "skad_config": [],
+          "remote_config": {
+            "version": 1,
+            "groups": [],
+            "conditions": [],
+            "parameters": [
+              {
+                "id": 1,
+                "key": "cfg",
+                "value": "{\"a\":1}",
+                "conditions": [],
+                "group_id": 1,
+                "description": null,
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          "experiments": [
+            {
+              "id": 10,
+              "name": "exp10",
+              "description": null,
+              "status": "running",
+              "percentage": 100,
+              "new_users_only": false,
+              "activation_event": null,
+              "collecting_at": null,
+              "completed_at": null,
+              "running_at": null,
+              "created_at": null,
+              "updated_at": null,
+              "segments": [],
+              "performed_events": [],
+              "idfm": {
+                "id": 0,
+                "condition": "not_set",
+                "value": "",
+                "created_at": null,
+                "updated_at": null
+              },
+              "variants": [
+                {
+                  "id": 101,
+                  "name": "v101",
+                  "percentage": 100,
+                  "is_control_group": 0,
+                  "status": 1,
+                  "created_at": null,
+                  "updated_at": null,
+                  "parameters": [
+                    {
+                      "key": "cfg",
+                      "value": "{\"b\":",
+                      "merge_value": true,
+                      "use_default_value": false,
+                      "created_at": null,
+                      "updated_at": null,
+                      "variant_id": 101
+                    }
+                  ],
+                  "experiment_id": 10
+                }
+              ]
+            }
+          ]
+        },
+        "deviceProps": {
+          "app_version": "2.3.0",
+          "device_country": "US",
+          "device_locale": "en_US",
+          "device_model": "iPhone15,2",
+          "device_type": "phone",
+          "device_vendor": "Apple",
+          "os_version": "17.4"
+        },
+        "userProps": {},
+        "ids": {
+          "idfa": "00000000-0000-0000-0000-000000000000",
+          "idfv": "6F9A3D2B-1C4E-4B7A-8D2F-3E5C7A9B1D0F",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {},
+        "savedVariants": {
+          "10": 101
+        },
+        "random": []
+      },
+      "output": {
+        "error": true
+      }
+    }
+  ]
+}

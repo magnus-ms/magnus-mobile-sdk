@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:name=".ExampleApp"
+        android:allowBackup="false"
+        android:label="Magnus Example">
+
+        <!-- Filled from local.properties (magnus.token) by the build; empty means quiet mode. -->
+        <meta-data
+            android:name="ms.magnus.example.TOKEN"
+            android:value="${magnusToken}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

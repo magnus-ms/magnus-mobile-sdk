@@ -1,0 +1,2205 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "no conditions keeps defaults",
+      "input": {
+        "conditions": [],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "flag",
+            "value": true,
+            "conditions": [],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default",
+          "flag": true
+        }
+      }
+    },
+    {
+      "name": "matching condition sets the value",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "US"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "US"
+        }
+      }
+    },
+    {
+      "name": "non-matching condition keeps the default",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "GB"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "GB"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "higher priority wins regardless of array order",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 5,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "low"
+              },
+              {
+                "condition_id": 2,
+                "value": "high"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "high"
+        }
+      }
+    },
+    {
+      "name": "equal priorities keep array order",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 2,
+                "value": "second"
+              },
+              {
+                "condition_id": 1,
+                "value": "first"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "first"
+        }
+      }
+    },
+    {
+      "name": "equal priorities keep array order, reversed",
+      "input": {
+        "conditions": [
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 2,
+                "value": "second"
+              },
+              {
+                "condition_id": 1,
+                "value": "first"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "second"
+        }
+      }
+    },
+    {
+      "name": "priority null sorts above numbers",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 10,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": null,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "ten"
+              },
+              {
+                "condition_id": 2,
+                "value": "null"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "null"
+        }
+      }
+    },
+    {
+      "name": "missing priority sorts above null",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": null,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "null"
+              },
+              {
+                "condition_id": 2,
+                "value": "missing"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "missing"
+        }
+      }
+    },
+    {
+      "name": "priorities null, 10, 5 in desc order",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 5,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": null,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "name": "c3",
+            "color": null,
+            "priority": 10,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "a",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "five"
+              },
+              {
+                "condition_id": 3,
+                "value": "ten"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "b",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "five"
+              },
+              {
+                "condition_id": 2,
+                "value": "null"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "a": "ten",
+          "b": "null"
+        }
+      }
+    },
+    {
+      "name": "string priority compares as a number",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 9,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": "10",
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "nine"
+              },
+              {
+                "condition_id": 2,
+                "value": "ten"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "ten"
+        }
+      }
+    },
+    {
+      "name": "negative and fractional priorities",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": -1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 0.5,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "name": "c3",
+            "color": null,
+            "priority": 0,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "minus one"
+              },
+              {
+                "condition_id": 2,
+                "value": "half"
+              },
+              {
+                "condition_id": 3,
+                "value": "zero"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "half"
+        }
+      }
+    },
+    {
+      "name": "first fitting condition in priority order wins",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 2,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "name": "c3",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 3,
+                "value": "prio 1"
+              },
+              {
+                "condition_id": 2,
+                "value": "prio 2"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "prio 2"
+        }
+      }
+    },
+    {
+      "name": "unfit higher-priority condition is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 5,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "GB"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "prio 5"
+              },
+              {
+                "condition_id": 2,
+                "value": "prio 1"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "prio 1"
+        }
+      }
+    },
+    {
+      "name": "parameter without conditions keeps the default",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "US"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "other",
+            "value": "untouched",
+            "conditions": [],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "US",
+          "other": "untouched"
+        }
+      }
+    },
+    {
+      "name": "parameter conditions null keep the default",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": null,
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "parameter condition for an unknown id is ignored",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 9,
+                "value": "nine"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "condition value null overrides the default",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": null
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": null
+        }
+      }
+    },
+    {
+      "name": "condition values of every type",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "s",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "str"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "n",
+            "value": 1,
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": 2.5
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 3,
+            "key": "b",
+            "value": true,
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": false
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 4,
+            "key": "j",
+            "value": "{\"a\":1}",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "{\"a\":2}"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "s": "str",
+          "n": 2.5,
+          "b": false,
+          "j": "{\"a\":2}"
+        }
+      }
+    },
+    {
+      "name": "duplicate parameter keys: values keep the last",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "first",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "changed"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "title",
+            "value": "second",
+            "conditions": [],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "second"
+        }
+      }
+    },
+    {
+      "name": "condition with performed events that fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [
+              {
+                "id": 1,
+                "name": "purchase",
+                "condition": ">=",
+                "count": 1,
+                "when": null,
+                "where": null
+              }
+            ],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": []
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "payer"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {
+          "purchase": 2
+        }
+      },
+      "output": {
+        "values": {
+          "title": "payer"
+        }
+      }
+    },
+    {
+      "name": "condition with performed events that do not fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [
+              {
+                "id": 1,
+                "name": "purchase",
+                "condition": ">=",
+                "count": 1,
+                "when": null,
+                "where": null
+              }
+            ],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": []
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "payer"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "condition with an idfm filter that fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 1,
+              "condition": "<",
+              "value": "d",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": []
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "bucket"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "bucket"
+        }
+      }
+    },
+    {
+      "name": "condition with an idfm filter that does not fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 1,
+              "condition": ">=",
+              "value": "d",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": []
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "bucket"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "condition without an idfm filter",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": null,
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "US"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "US"
+        }
+      }
+    },
+    {
+      "name": "condition fails when only its events do not fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [
+              {
+                "id": 1,
+                "name": "purchase",
+                "condition": ">=",
+                "count": 1,
+                "when": null,
+                "where": null
+              }
+            ],
+            "idfm": {
+              "id": 1,
+              "condition": "<",
+              "value": "d",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "all"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "default"
+        }
+      }
+    },
+    {
+      "name": "version segment on app_version",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "version",
+                "option": "app_version",
+                "condition": ">=",
+                "value": [
+                  "2.0"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "title",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 1,
+                "value": "new app"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "title": "new app"
+        }
+      }
+    },
+    {
+      "name": "several parameters pick their own winning condition",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "c1",
+            "color": null,
+            "priority": 2,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "c2",
+            "color": null,
+            "priority": 1,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "US"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "name": "c3",
+            "color": null,
+            "priority": 3,
+            "performed_events": [],
+            "idfm": {
+              "id": 0,
+              "condition": "not_set",
+              "value": "",
+              "created_at": null,
+              "updated_at": null
+            },
+            "segments": [
+              {
+                "id": 1,
+                "type": "string",
+                "option": "geo_country",
+                "condition": "=",
+                "value": [
+                  "GB"
+                ],
+                "created_at": null,
+                "updated_at": null
+              }
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "id": 1,
+            "key": "a",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 2,
+                "value": "c2"
+              },
+              {
+                "condition_id": 1,
+                "value": "c1"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 2,
+            "key": "b",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 2,
+                "value": "c2"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          },
+          {
+            "id": 3,
+            "key": "c",
+            "value": "default",
+            "conditions": [
+              {
+                "condition_id": 3,
+                "value": "c3"
+              }
+            ],
+            "group_id": 1,
+            "description": null,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "props": {
+          "geo_country": "US",
+          "app_version": "2.1.0",
+          "idfm": "c3a1f6e2-7d4b-4e8a-9b1c-2f5e8d7a6b40"
+        },
+        "counters": {}
+      },
+      "output": {
+        "values": {
+          "a": "c1",
+          "b": "c2",
+          "c": "default"
+        }
+      }
+    }
+  ]
+}

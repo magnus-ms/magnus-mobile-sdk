@@ -1,0 +1,26 @@
+name: Example
+options:
+  bundleIdPrefix: ms.magnus.example
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  MagnusSDK:
+    path: ../..
+targets:
+  Example:
+    type: application
+    platform: iOS
+    sources:
+      - Example
+    dependencies:
+      - package: MagnusSDK
+        product: MagnusSDK
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ms.magnus.example
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Example/Info.plist
+        SWIFT_VERSION: "6.0"
+    scheme:
+      environmentVariables:
+        MAGNUS_TOKEN: ""

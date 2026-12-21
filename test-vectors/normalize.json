@@ -1,0 +1,880 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "string default, value \"x\"",
+      "input": {
+        "values": {
+          "k": "x"
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "x"
+      }
+    },
+    {
+      "name": "string default, value \"\"",
+      "input": {
+        "values": {
+          "k": ""
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "def"
+      }
+    },
+    {
+      "name": "string default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "def"
+      }
+    },
+    {
+      "name": "string default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "def"
+      }
+    },
+    {
+      "name": "string default, value 0",
+      "input": {
+        "values": {
+          "k": 0
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "def"
+      }
+    },
+    {
+      "name": "string default, value 5",
+      "input": {
+        "values": {
+          "k": 5
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": 5
+      }
+    },
+    {
+      "name": "string default, value false",
+      "input": {
+        "values": {
+          "k": false
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "def"
+      }
+    },
+    {
+      "name": "string default, value true",
+      "input": {
+        "values": {
+          "k": true
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "string default, value \"false\"",
+      "input": {
+        "values": {
+          "k": "false"
+        },
+        "defaults": {
+          "k": "def"
+        }
+      },
+      "output": {
+        "k": "false"
+      }
+    },
+    {
+      "name": "object default, value \"{\\\"b\\\":2}\"",
+      "input": {
+        "values": {
+          "k": "{\"b\":2}"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "b": 2
+        }
+      }
+    },
+    {
+      "name": "object default, value \"[1]\"",
+      "input": {
+        "values": {
+          "k": "[1]"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "object default, value \"null\"",
+      "input": {
+        "values": {
+          "k": "null"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": null
+      }
+    },
+    {
+      "name": "object default, value \"5\"",
+      "input": {
+        "values": {
+          "k": "5"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": 5
+      }
+    },
+    {
+      "name": "object default, value \"not json\"",
+      "input": {
+        "values": {
+          "k": "not json"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value \"{\\\"a\\\":\"",
+      "input": {
+        "values": {
+          "k": "{\"a\":"
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value \"\"",
+      "input": {
+        "values": {
+          "k": ""
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value true",
+      "input": {
+        "values": {
+          "k": true
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "object default, value 0",
+      "input": {
+        "values": {
+          "k": 0
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": 0
+      }
+    },
+    {
+      "name": "object default, value {\"c\":1}",
+      "input": {
+        "values": {
+          "k": {
+            "c": 1
+          }
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "object default, value [1]",
+      "input": {
+        "values": {
+          "k": [
+            1
+          ]
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": 1
+      }
+    },
+    {
+      "name": "object default, value [1,2]",
+      "input": {
+        "values": {
+          "k": [
+            1,
+            2
+          ]
+        },
+        "defaults": {
+          "k": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "empty object default, value \"{\\\"a\\\":1}\"",
+      "input": {
+        "values": {
+          "k": "{\"a\":1}"
+        },
+        "defaults": {
+          "k": {}
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "empty object default, value \"x\"",
+      "input": {
+        "values": {
+          "k": "x"
+        },
+        "defaults": {
+          "k": {}
+        }
+      },
+      "output": {
+        "k": {}
+      }
+    },
+    {
+      "name": "array default, value \"[3]\"",
+      "input": {
+        "values": {
+          "k": "[3]"
+        },
+        "defaults": {
+          "k": [
+            1,
+            2
+          ]
+        }
+      },
+      "output": {
+        "k": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "array default, value \"{\\\"a\\\":1}\"",
+      "input": {
+        "values": {
+          "k": "{\"a\":1}"
+        },
+        "defaults": {
+          "k": [
+            1,
+            2
+          ]
+        }
+      },
+      "output": {
+        "k": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "name": "array default, value \"x\"",
+      "input": {
+        "values": {
+          "k": "x"
+        },
+        "defaults": {
+          "k": [
+            1,
+            2
+          ]
+        }
+      },
+      "output": {
+        "k": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "array default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": [
+            1,
+            2
+          ]
+        }
+      },
+      "output": {
+        "k": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "true default, value \"false\"",
+      "input": {
+        "values": {
+          "k": "false"
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "true default, value \"\"",
+      "input": {
+        "values": {
+          "k": ""
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": false
+      }
+    },
+    {
+      "name": "true default, value 0",
+      "input": {
+        "values": {
+          "k": 0
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": false
+      }
+    },
+    {
+      "name": "true default, value 1",
+      "input": {
+        "values": {
+          "k": 1
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "true default, value \"0\"",
+      "input": {
+        "values": {
+          "k": "0"
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "true default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "true default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "true default, value false",
+      "input": {
+        "values": {
+          "k": false
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": false
+      }
+    },
+    {
+      "name": "true default, value \"true\"",
+      "input": {
+        "values": {
+          "k": "true"
+        },
+        "defaults": {
+          "k": true
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "false default, value \"true\"",
+      "input": {
+        "values": {
+          "k": "true"
+        },
+        "defaults": {
+          "k": false
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "false default, value \"false\"",
+      "input": {
+        "values": {
+          "k": "false"
+        },
+        "defaults": {
+          "k": false
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "false default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": false
+        }
+      },
+      "output": {
+        "k": false
+      }
+    },
+    {
+      "name": "false default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": false
+        }
+      },
+      "output": {
+        "k": false
+      }
+    },
+    {
+      "name": "number default, value \"5\"",
+      "input": {
+        "values": {
+          "k": "5"
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": "5"
+      }
+    },
+    {
+      "name": "number default, value 5",
+      "input": {
+        "values": {
+          "k": 5
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": 5
+      }
+    },
+    {
+      "name": "number default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": 1
+      }
+    },
+    {
+      "name": "number default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": 1
+      }
+    },
+    {
+      "name": "number default, value \"\"",
+      "input": {
+        "values": {
+          "k": ""
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": ""
+      }
+    },
+    {
+      "name": "number default, value 0",
+      "input": {
+        "values": {
+          "k": 0
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": 0
+      }
+    },
+    {
+      "name": "number default, value \"abc\"",
+      "input": {
+        "values": {
+          "k": "abc"
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": "abc"
+      }
+    },
+    {
+      "name": "number default, value true",
+      "input": {
+        "values": {
+          "k": true
+        },
+        "defaults": {
+          "k": 1
+        }
+      },
+      "output": {
+        "k": true
+      }
+    },
+    {
+      "name": "null default, value \"x\"",
+      "input": {
+        "values": {
+          "k": "x"
+        },
+        "defaults": {
+          "k": null
+        }
+      },
+      "output": {
+        "k": "x"
+      }
+    },
+    {
+      "name": "null default, value missing",
+      "input": {
+        "values": {},
+        "defaults": {
+          "k": null
+        }
+      },
+      "output": {
+        "k": null
+      }
+    },
+    {
+      "name": "null default, value null",
+      "input": {
+        "values": {
+          "k": null
+        },
+        "defaults": {
+          "k": null
+        }
+      },
+      "output": {
+        "k": null
+      }
+    },
+    {
+      "name": "extra keys in values are dropped",
+      "input": {
+        "values": {
+          "k": "x",
+          "extra": 1
+        },
+        "defaults": {
+          "k": "d"
+        }
+      },
+      "output": {
+        "k": "x"
+      }
+    },
+    {
+      "name": "empty defaults",
+      "input": {
+        "values": {
+          "k": "x"
+        },
+        "defaults": {}
+      },
+      "output": {}
+    },
+    {
+      "name": "a realistic config",
+      "input": {
+        "values": {
+          "title": "Remote",
+          "price_list": "[1,2,3]",
+          "flag": "false",
+          "count": "3",
+          "cfg": "{\"a\":1}",
+          "unused": "x"
+        },
+        "defaults": {
+          "title": "Hi",
+          "price_list": [
+            1,
+            2
+          ],
+          "flag": true,
+          "count": 1,
+          "cfg": {},
+          "missing": "kept"
+        }
+      },
+      "output": {
+        "title": "Remote",
+        "price_list": [
+          1,
+          2,
+          3
+        ],
+        "flag": true,
+        "count": "3",
+        "cfg": {
+          "a": 1
+        },
+        "missing": "kept"
+      }
+    }
+  ]
+}

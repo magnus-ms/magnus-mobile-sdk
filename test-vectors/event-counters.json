@@ -1,0 +1,644 @@
+{
+  "source": {
+    "mutator": "10.2.5",
+    "segment-utils": "10.2.5",
+    "semver": "7.8.6",
+    "lodash": "4.18.1"
+  },
+  "cases": [
+    {
+      "name": "no conditions",
+      "input": {
+        "conditions": [],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "null conditions",
+      "input": {
+        "conditions": null,
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": ">= fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": ">= unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 2
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "> fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">",
+            "count": 2,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "<= fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "<=",
+            "count": 1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "< fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "<",
+            "count": 5,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 2
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "< with counter 0 is unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "<",
+            "count": 5,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 0
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "< with counter missing is unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "<",
+            "count": 5,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": false
+    },
+    {
+      "name": "= fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "= unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 4
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "!= fits",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "!=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 4
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "!= with counter 0 is unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "!=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 0
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "!= with counter missing is unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "!=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": false
+    },
+    {
+      "name": "count as string",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": "3",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "count as float string",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">",
+            "count": "2.5",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "count not a number with =",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "=",
+            "count": "abc",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "count not a number with !=",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "!=",
+            "count": "abc",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "count 0 is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "=",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 5
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "count \"0\" is not skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "=",
+            "count": "0",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 5
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "count null is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": null,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "count missing is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "negative count",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">",
+            "count": -1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "not_set with counter missing",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "not_set",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "not_set with counter 0",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "not_set",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 0
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "not_set with counter 2",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "not_set",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 2
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "set with a count is never fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "set",
+            "count": 1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 3
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "set with count 0 is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "set",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "unknown condition with a count is unfit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": "contains",
+            "count": 1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "missing condition is skipped",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "count": 1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {}
+      },
+      "output": true
+    },
+    {
+      "name": "several conditions, all fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 1,
+            "when": null,
+            "where": null
+          },
+          {
+            "id": 1,
+            "name": "open",
+            "condition": ">",
+            "count": 2,
+            "when": null,
+            "where": null
+          },
+          {
+            "id": 1,
+            "name": "crash",
+            "condition": "not_set",
+            "count": 0,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1,
+          "open": 3
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "several conditions, one does not fit",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 1,
+            "when": null,
+            "where": null
+          },
+          {
+            "id": 1,
+            "name": "open",
+            "condition": ">",
+            "count": 2,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": 1,
+          "open": 2
+        }
+      },
+      "output": false
+    },
+    {
+      "name": "counter as numeric string",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 3,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": "3"
+        }
+      },
+      "output": true
+    },
+    {
+      "name": "counter as non-numeric string",
+      "input": {
+        "conditions": [
+          {
+            "id": 1,
+            "name": "purchase",
+            "condition": ">=",
+            "count": 1,
+            "when": null,
+            "where": null
+          }
+        ],
+        "counters": {
+          "purchase": "abc"
+        }
+      },
+      "output": false
+    }
+  ]
+}
