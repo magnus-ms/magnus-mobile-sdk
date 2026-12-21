@@ -269,7 +269,15 @@ import ms.magnus.sdk.RemoteConfigOptions
 
 ### Installation
 
-The library is not on Maven Central yet: build the AAR from this repository.
+**Maven Central.** Once version `0.1.0` is published, make sure your project uses `mavenCentral()` and add the SDK to your app:
+
+```kotlin
+dependencies {
+    implementation("ms.magnus:sdk:0.1.0")
+}
+```
+
+To upgrade, change the version in the dependency declaration.
 
 **A local AAR.** Build it (JDK 17, Android SDK) and copy it into your app:
 

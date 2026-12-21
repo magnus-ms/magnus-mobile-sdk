@@ -7,6 +7,11 @@ on:
     tags: ['*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      check_signing:
+        description: 'Check Android signing on main without uploading to Maven Central'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -65,3 +70,79 @@ jobs:
           path: |
             android/magnus/build/reports/
             android/magnus/build/test-results/
+
+  android-maven:
+    name: Android / Maven Central
+    needs: android
+    if: >-
+      github.repository == 'magnus-ms/magnus-mobile-sdk' &&
+      ((github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.check_signing))
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: android
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a stable version tag on main
+        if: github.event_name == 'push'
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Use a stable release tag such as v0.1.0"
+            exit 1
+          fi
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "::error::Tag a commit that has been merged into main"
+            exit 1
+          }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check signed artifacts in a temporary Maven repository
+        env:
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ''
+        run: |
+          : "${ORG_GRADLE_PROJECT_signingInMemoryKey:?Missing SIGNING_KEY}"
+          : "${ORG_GRADLE_PROJECT_signingInMemoryKeyId:?Missing SIGNING_KEY_ID}"
+          repo="$RUNNER_TEMP/magnus-maven"
+          ./gradlew --no-daemon --no-configuration-cache -Dmaven.repo.local="$repo" :magnus:publishToMavenLocal
+          shopt -s nullglob
+          aars=("$repo"/ms/magnus/sdk/*/sdk-*.aar)
+          if (( ${#aars[@]} != 1 )); then
+            echo "::error::Expected one ms.magnus:sdk AAR"
+            exit 1
+          fi
+          base="${aars[0]%.aar}"
+          version="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$base" != "$repo/ms/magnus/sdk/$version/sdk-$version" ]]; then
+            echo "::error::Release tag must match the SDK version in Version.kt and Version.swift"
+            exit 1
+          fi
+          for suffix in .aar .pom -sources.jar -javadoc.jar; do
+            file="$base$suffix"
+            if [[ ! -s "$file" || ! -s "$file.asc" ]]; then
+              echo "::error::Missing artifact or signature for ${file##*/}"
+              exit 1
+            fi
+            echo "Signed ${file##*/}"
+          done
+      - name: Publish and release on Maven Central
+        if: github.event_name == 'push'
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ''
+        run: |
+          : "${ORG_GRADLE_PROJECT_mavenCentralUsername:?Missing MAVEN_CENTRAL_USERNAME}"
+          : "${ORG_GRADLE_PROJECT_mavenCentralPassword:?Missing MAVEN_CENTRAL_PASSWORD}"
+          ./gradlew --no-daemon --no-configuration-cache :magnus:publishAndReleaseToMavenCentral
