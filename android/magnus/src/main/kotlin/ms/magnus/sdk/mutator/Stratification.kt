@@ -25,7 +25,7 @@ internal data class StratParams(
 internal data class WeightedVariant(val variant: Variant, val percentage: Double)
 
 /**
- * Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `stratification.ts`.
+ * Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `stratification.ts`.
  * TS keeps `_params`, `_stats` and `_suggestion` in module state; here they are fields the caller sets
  * before [Experiments.activate].
  */

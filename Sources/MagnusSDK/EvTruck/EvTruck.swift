@@ -1,6 +1,7 @@
 import Foundation
 
-/// EvTruck analytics collector: RN 10.2.5 semantics with the Magnus Web SDK's refinements.
+/// EvTruck analytics collector: `@magnus-ms/react-native-evtruck` 11.0.0 semantics with the Magnus Web SDK's
+/// refinements.
 ///
 /// - Events and user properties go to a durable `FileQueue`, one JSON item per file:
 ///   `{"kind":"event","event_name","event_time_ms","event_params"}` or `{"kind":"prop","name","value"}`.

@@ -3,7 +3,7 @@ package ms.magnus.sdk.mutator
 import ms.magnus.sdk.core.Js
 import ms.magnus.sdk.core.JsonValue
 
-// Models of the Mutator server response (`FetchConfigResponse` in @magnus/react-native-mutator interfaces.ts).
+// Models of the Mutator server response (`FetchConfigResponse` in `@magnus-ms/react-native-mutator` interfaces.ts).
 //
 // Parsing from JsonValue is lenient, like the Swift decoding: a missing or malformed field becomes null / empty / a
 // neutral default, extra keys are ignored. Object keys inside values (parameter values, stratification rows, `raw`)

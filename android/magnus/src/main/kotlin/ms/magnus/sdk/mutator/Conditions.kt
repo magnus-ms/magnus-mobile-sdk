@@ -3,7 +3,7 @@ package ms.magnus.sdk.mutator
 import ms.magnus.sdk.core.Js
 import ms.magnus.sdk.core.JsonValue
 
-/** Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `conditions.ts` (`activate`). */
+/** Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `conditions.ts` (`activate`). */
 internal object Conditions {
     /**
      * Each parameter takes the value of the first fitting condition, in descending priority order,

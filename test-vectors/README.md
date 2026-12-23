@@ -9,6 +9,10 @@ They were produced by running the original TypeScript code of the Magnus React N
 `mutator` and `segment-utils` packages) through an internal generator. Do not edit them by hand. A port must
 reproduce every case exactly, including the quirks of the original.
 
+The logic of those packages is unchanged in 11.0.0, the first version published on npm:
+[`@magnus-ms/react-native-mutator`](https://www.npmjs.com/package/@magnus-ms/react-native-mutator) and
+[`@magnus-ms/react-native-segment-utils`](https://www.npmjs.com/package/@magnus-ms/react-native-segment-utils).
+
 ## File format
 
 ```json

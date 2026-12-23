@@ -48,7 +48,7 @@ internal data class ExperimentsResult(
 )
 
 /**
- * Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `experiments.ts`.
+ * Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `experiments.ts`.
  * Not ported: the sticky module flag `_firstLaunch` (first launch here is `saved == null`) and `parametersSources`.
  */
 internal object Experiments {

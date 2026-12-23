@@ -26,7 +26,7 @@ struct WeightedVariant: Equatable {
     let percentage: Double
 }
 
-/// Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `stratification.ts`.
+/// Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `stratification.ts`.
 /// TS keeps `_params`, `_stats` and `_suggestion` in module state (`setParams` merges a partial object);
 /// here they are fields the caller sets before `Experiments.activate`.
 struct Stratification {

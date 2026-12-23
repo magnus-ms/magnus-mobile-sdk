@@ -1,6 +1,6 @@
 import Foundation
 
-/// Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `conditions.ts` (`activate`).
+/// Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `conditions.ts` (`activate`).
 /// `parametersSources` (a debug label per key) is not ported.
 enum Conditions {
     /// Each parameter takes the value of the first fitting condition, in descending priority order,

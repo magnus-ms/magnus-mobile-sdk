@@ -33,7 +33,7 @@ struct ActivationResult {
     let allVariants: [Int: SavedVariant]
 }
 
-/// `Mutator.setAttribution` + `Mutator.activate` of `@magnus/react-native-mutator` 10.2.5 without storage,
+/// `Mutator.setAttribution` + `Mutator.activate` of `@magnus-ms/react-native-mutator` 11.0.0 without storage,
 /// `active_experiments` and `session_first` (the mobile SDKs never request them). Pure: nothing is mutated.
 enum Activation {
     /// - Throws: `InvalidJSONError` where TS throws (a `merge_value` with invalid JSON).

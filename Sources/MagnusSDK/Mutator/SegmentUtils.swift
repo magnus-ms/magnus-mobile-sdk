@@ -1,6 +1,6 @@
 import Foundation
 
-/// Line-by-line port of @magnus/react-native-segment-utils 10.2.5. TS quirks are reproduced on purpose.
+/// Line-by-line port of `@magnus-ms/react-native-segment-utils` 11.0.0. TS quirks are reproduced on purpose.
 enum SegmentUtils {
     /// `isFitUserProps`: true when no segment is unfit.
     /// A TS exception inside one segment check is caught there and counts as "fits"; here every such

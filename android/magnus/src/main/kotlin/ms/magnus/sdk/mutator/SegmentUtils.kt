@@ -3,7 +3,7 @@ package ms.magnus.sdk.mutator
 import ms.magnus.sdk.core.Js
 import ms.magnus.sdk.core.JsonValue
 
-/** Line-by-line port of @magnus/react-native-segment-utils 10.2.5. TS quirks are reproduced on purpose. */
+/** Line-by-line port of `@magnus-ms/react-native-segment-utils` 11.0.0. TS quirks are reproduced on purpose. */
 internal object SegmentUtils {
     /** A TS exception inside the segment check. */
     private class Thrown : Exception() {

@@ -39,7 +39,7 @@ struct InvalidJSONError: Error, Equatable {
     let text: String
 }
 
-/// Line-by-line port of `@magnus/react-native-mutator` 10.2.5 `experiments.ts`.
+/// Line-by-line port of `@magnus-ms/react-native-mutator` 11.0.0 `experiments.ts`.
 /// Not ported: the sticky module flag `_firstLaunch` (first launch here is `saved == nil`) and `parametersSources`.
 enum Experiments {
     private static let running = "running"

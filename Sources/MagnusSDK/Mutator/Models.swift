@@ -1,6 +1,6 @@
 import Foundation
 
-// Models of the Mutator server response (`FetchConfigResponse` in @magnus/react-native-mutator interfaces.ts).
+// Models of the Mutator server response (`FetchConfigResponse` in `@magnus-ms/react-native-mutator` interfaces.ts).
 //
 // Decoding is lenient: a missing or malformed field becomes nil / empty / a neutral default, extra keys are ignored.
 // Decode with a plain `JSONDecoder()`. Do NOT set `.convertFromSnakeCase`: the keys are mapped by explicit
